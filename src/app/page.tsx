@@ -1,3 +1,5 @@
+'use client';
+
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
@@ -8,6 +10,8 @@ import Testimonials from '@/components/Testimonials';
 import Process from '@/components/Process';
 import FAQ from '@/components/FAQ';
 import TechMarquee from '@/components/TechMarquee';
+import CostCalculator from '../components/CostCalculator';
+import ShubhScheduler from '@/components/ShubhScheduler';
 
 export default function Home() {
   return (
@@ -17,8 +21,10 @@ export default function Home() {
       <Services />
       <Process />
       <Portfolio />
+      <CostCalculator />
       <Testimonials />
       <FAQ />
+      <ShubhScheduler />
       <Contact />
       <TechMarquee />
       <Footer />

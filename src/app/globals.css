@@ -1,47 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  /* BUSINESS MODE: High Contrast Gradient */
-  /* This blends a soft pink into a light blue. Great for glassmorphism. */
-  --bg-gradient: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+/* 1. BUSINESS THEME */
+[data-theme='business'] {
+  --bg-image: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+  --bg-color: #ffffff;
+  
+  --foreground: #334155;    /* Slate-700 */
+  --primary: #2563eb;       /* Blue-600 */
+  --secondary: #4f46e5;     /* Indigo-600 */
+  
+  /* Card Styling (Frosted Glass) */
+  --card-bg: rgba(255, 255, 255, 0.6);
+  --card-border: rgba(255, 255, 255, 0.6);
+  --card-shadow: 0 20px 50px rgba(8, 112, 184, 0.1);
+  
+  --code-keyword: #2563eb;
+  --code-string: #16a34a;
 
-  --foreground: #334155; 
-  --primary: #2563eb;    
-  --accent: #2563eb;
+  /* Font Fallback */
+  --font-family: var(--font-inter), sans-serif;
 }
 
-.dark {
-  /* DEVELOPER MODE: Deep Dark Theme (No Gradient) */
-  --bg-gradient: none; 
-  --background: #0a0a0a; /* Pure Black/Grey */
+/* 2. DEVELOPER THEME */
+[data-theme='developer'] {
+  --bg-image: #030014;
+  --bg-color: #030014;      /* Slate-950 (Deep Void) */
   
-  --foreground: #e2e8f0; 
-  --primary: #10b981;    
-  --accent: #8b5cf6;     
+  --foreground: #e2e8f0;    /* Slate-200 */
+  --primary: #38bdf8;       /* Cyan-400 (Electric Blue) */
+  --secondary: #c084fc;     /* Purple-400 */
+  
+  /* Card Styling (Dark Glass) */
+  --card-bg: rgba(15, 23, 42, 0.6);
+  --card-border: rgba(56, 189, 248, 0.2); 
+  --card-shadow: 0 0 40px -10px rgba(56, 189, 248, 0.15); /* Cyan Glow */
+  
+  /* Syntax Highlighting Colors */
+  --code-keyword: #c084fc;  /* Purple */
+  --code-func: #38bdf8;     /* Cyan */
+  --code-string: #4ade80;   /* Green */
+  --code-comment: #64748b;  /* Slate-500 */
+
+  /* Font Fallback */
+  --font-family: var(--font-fira-code), monospace;
 }
 
 body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
   color: var(--foreground);
-  
-  /* APPLY THE GRADIENT */
-  background: var(--bg-gradient);
-  background-color: var(--background); /* Fallback for dark mode */
-  
-  /* This keeps the gradient fixed so it doesn't stretch ugly when you scroll */
-  background-attachment: fixed; 
+  background-color: var(--bg-color);
+  background-image: var(--bg-image);
+  background-attachment: fixed;
   background-size: cover;
-  
-  transition: color 0.5s ease;
-}
-
-/* Helper to ensure Dark Mode background overrides the gradient */
-.dark body {
-  background-image: none;
-  background-color: #0a0a0a;
+  transition: all 0.5s ease;
 }
 
 /* =========================================
-   MANUAL ANIMATION OVERRIDES
+    MANUAL ANIMATION OVERRIDES
    ========================================= */
 
 /* 1. INFINITE SCROLL (MARQUEE) */

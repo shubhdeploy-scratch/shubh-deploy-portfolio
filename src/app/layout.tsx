@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ViewProvider } from "@/context/ViewContext"; // Import the provider
 import SmoothScroll from "@/components/SmoothScrolling";
+import ThemeWrapper from "@/components/ThemeWrapper";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -21,9 +22,11 @@ export default function RootLayout({
       <body className={inter.className}>
         {/* Wrap the children in the ViewProvider */}
         <ViewProvider>
-          <SmoothScroll>
-            {children}
-          </SmoothScroll>
+          <ThemeWrapper>
+            <SmoothScroll>
+              {children}
+            </SmoothScroll>
+          </ThemeWrapper>
         </ViewProvider>
       </body>
     </html>
